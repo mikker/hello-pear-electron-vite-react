@@ -12,9 +12,12 @@
   "scripts": {
     "lint": "prettier --check . && lunte",
     "format": "prettier --write . && lunte --fix",
-    "start": "electron-forge start -- --no-updates",
-    "package": "electron-forge package",
-    "make": "electron-forge make"
+    "ui:build": "vite build --config renderer/vite.config.js",
+    "ui:dev": "vite --config renderer/vite.config.js --port 5173 --strictPort",
+    "start": "npm run ui:build && electron-forge start -- --no-updates",
+    "dev": "concurrently -k \"npm:ui:dev\" \"wait-on tcp:5173 && PEAR_DEV_SERVER_URL=http://localhost:5173 electron . --remote-debugging-port=9222\"",
+    "package": "npm run ui:build && electron-forge package",
+    "make": "npm run ui:build && electron-forge make"
   },
   "dependencies": {
     "corestore": "^7.9.1",
@@ -23,7 +26,15 @@
     "hyperswarm": "^4.17.0",
     "paparam": "^1.10.0",
     "pear-runtime": "^1.1.4",
-    "which-runtime": "^1.3.2"
+    "which-runtime": "^1.3.2",
+    "@tailwindcss/vite": "^4.1.15",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.2.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.15",
+    "vite": "^7.1.11",
+    "wait-on": "^9.0.4"
   },
   "devDependencies": {
     "@electron-forge/cli": "^7.11.1",

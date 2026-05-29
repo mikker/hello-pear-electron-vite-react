@@ -20,6 +20,7 @@ const cmd = command(
   appName,
   flag('--storage <dir>', 'pass custom storage to pear-runtime'),
   flag('--no-updates', 'start without OTA updates'),
+  flag('--remote-debugging-port <port>', 'enable Chromium remote debugging').hide(),
   flag('--no-sandbox', 'start without Chromium sandbox').hide()
 )
 
@@ -132,7 +133,7 @@ async function createWindow() {
     return
   }
 
-  await win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'))
+  await win.loadFile(path.join(__dirname, '..', 'renderer', 'dist', 'index.html'))
 }
 
 ipcMain.handle('pear:applyUpdate', () => {
